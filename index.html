@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>ADMISSIBILITE</title>
+
+</head>
+<body>
+
+<div class="box">
+    <h1>ADMISSIBILITE JET MOLECULE</h1>
+    <p>Entrez votre Matricule pour vérifier votre admissibilité :</p>
+    <p class="note">NB : Les lettres du matricule doivent être en <strong>MAJUSCULE</strong></p>
+
+    <input type="text" id="matricule" placeholder="Ex: 18JM01">
+    <br>
+    <button onclick="verifier()">Vérifier</button>
+
+    <div id="msg"></div>
+</div>
+<style>
+    body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: url("background.jpg") no-repeat center center fixed;
+    background-size: cover;
+    text-align: center;
+    }
+
+    .box {
+        background: rgba(255, 255, 255, 0.85);
+        width: 340px;
+        margin: 150px auto;
+        padding: 30px;
+        border-radius: 10px;
+    }
+
+    h1 {
+
+        color: #ADD8E6;
+    }
+
+    p {
+        margin: 5px 0;
+    }
+
+    .note {
+        font-size: 14px;
+        color: #333;
+    }
+
+    input {
+        width: 80%;
+        padding: 10px;
+        margin-top: 15px;
+        font-size: 16px;
+        border-radius: 5px;
+        border: 1px solid #aaa;
+    }
+
+    button {
+        margin-top: 15px;
+        padding: 10px 25px;
+        font-size: 16px;
+        cursor: pointer;
+        border: none;
+        border-radius: 5px;
+        background-color: #007bff;
+        color: white;
+    }
+
+    button:hover {
+        background-color: #0056b3;
+    }
+
+    #msg {
+        margin-top: 20px;
+        font-weight: bold;
+    }
+
+</style>
+
+<script>
+    const admis = ["18JM49","18JM77","18JM44","18JM59","18JM29","18JM64","18JM58","18JM35","18JM60","18JM46","18JM83","18JM20","18JM28","18JM21","18JM74","18JM84","18JM12","18JM67","18JM52","18JM50","18JM04","18JM17","18JM01","18JM10","18JM69","18JM26","18JM80"];
+
+    function verifier() {
+        const mat = document.getElementById("matricule").value.trim().toUpperCase();
+        const message = document.getElementById("msg");
+
+        if (!mat) {
+            message.style.color = "orange";
+            message.textContent = "Veuillez saisir un matricule";
+        } else if (admis.includes(mat)) {
+            message.style.color = "green";
+            message.textContent = "✅ FELICITATIONS, vous êtes admissible";
+        } else {
+            message.style.color = "red";
+            message.textContent = "❌ Désolé(e), vous n'êtes pas admissible";
+        }
+    }
+</script>
+
+</body>
+</html>
